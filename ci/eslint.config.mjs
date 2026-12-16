@@ -7,7 +7,8 @@ import js from "@eslint/js";
 
 export default [
   {
-    ignores: ["node_modules/**"],
+    // Matches node_modules at any depth (the npm install lives in ci/).
+    ignores: ["**/node_modules/**"],
   },
   {
     files: ["**/*.pac"],

@@ -28,6 +28,7 @@ pac-files:
   image: node:24-slim
   interruptible: true
   script:
+    - cd ci
     - npm ci
     - npm run lint:pac
 

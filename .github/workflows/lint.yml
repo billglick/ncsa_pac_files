@@ -21,9 +21,11 @@ jobs:
         with:
           node-version: "24"
           cache: npm
+          cache-dependency-path: ci/package-lock.json
 
       - name: Lint PAC files
         run: |
+          cd ci
           npm ci
           npm run lint:pac
 
