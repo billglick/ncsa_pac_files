@@ -7,6 +7,19 @@
 default:
   tags: [internal]
 
+# The runner cluster reaches the public internet only through the NCSA
+# HTTP proxy (needed by `npm ci` and `Install-Module`). Campus
+# destinations bypass the proxy via NO_PROXY so source checkouts and
+# internal services stay direct. Both letter cases are set because tools
+# differ (e.g. libcurl only reads lowercase http_proxy).
+variables:
+  HTTP_PROXY: "http://httpproxy.ncsa.illinois.edu:3128"
+  HTTPS_PROXY: "http://httpproxy.ncsa.illinois.edu:3128"
+  http_proxy: "http://httpproxy.ncsa.illinois.edu:3128"
+  https_proxy: "http://httpproxy.ncsa.illinois.edu:3128"
+  NO_PROXY: "localhost,127.0.0.1,git.ncsa.illinois.edu,.ncsa.illinois.edu,ncsa.illinois.edu,.illinois.edu,illinois.edu"
+  no_proxy: "localhost,127.0.0.1,git.ncsa.illinois.edu,.ncsa.illinois.edu,ncsa.illinois.edu,.illinois.edu,illinois.edu"
+
 stages:
   - lint
 
