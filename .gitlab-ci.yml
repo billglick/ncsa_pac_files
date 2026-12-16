@@ -1,6 +1,12 @@
 # Syntax and style validation for PAC files, hosts files, and helper
 # scripts. Runs on every push (branch pipelines) and in merge requests.
 
+# The project's 'internal' runner is tagged, and tagged runners only pick
+# up jobs that declare a matching tag, so tag every job for it. New jobs
+# added to this file inherit this automatically.
+default:
+  tags: [internal]
+
 stages:
   - lint
 
