@@ -1,5 +1,5 @@
-# Syntax and style validation for PAC files and hosts files.
-# Runs on every push (branch pipelines) and in merge requests.
+# Syntax and style validation for PAC files, hosts files, and helper
+# scripts. Runs on every push (branch pipelines) and in merge requests.
 
 stages:
   - lint
@@ -18,3 +18,21 @@ hosts-files:
   interruptible: true
   script:
     - python3 scripts/lint_hosts.py
+
+shell-scripts:
+  stage: lint
+  image:
+    # The image sets ENTRYPOINT ["shellcheck"], which must be cleared so
+    # the CI script itself can run.
+    name: koalaman/shellcheck-alpine:v0.12.0
+    entrypoint: [""]
+  interruptible: true
+  script:
+    - shellcheck scripts/*.sh
+
+powershell-script:
+  stage: lint
+  image: mcr.microsoft.com/powershell:7.5-ubuntu-24.04
+  interruptible: true
+  script:
+    - pwsh -NoProfile -Command "Install-Module PSScriptAnalyzer -Force; Invoke-ScriptAnalyzer -Path scripts/reload_pac_windows.ps1 -Severity Error,Warning -EnableExit"
