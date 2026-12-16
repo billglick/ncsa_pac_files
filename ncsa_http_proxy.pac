@@ -31,6 +31,11 @@ function FindProxyForURL(url, host) {
     ];
 
     var cerberus_bastion_subnets = [
+        {
+            "name": "portal.campuscluster.illinois.edu",
+            "start": "141.142.5.130",
+            "netmask": "255.255.255.255"
+        },
         {   
             "name": "git.ncsa.illinois.edu",
             "start": "141.142.193.69",
