@@ -1,0 +1,41 @@
+# Syntax and style validation for PAC files and hosts files.
+# Runs on every push and pull request.
+
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pac-files:
+    name: PAC files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Lint PAC files
+        run: |
+          npm ci
+          npm run lint:pac
+
+  hosts-files:
+    name: Hosts files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Lint hosts files
+        run: python3 scripts/lint_hosts.py

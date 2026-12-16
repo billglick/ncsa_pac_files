@@ -1,0 +1,20 @@
+# Syntax and style validation for PAC files and hosts files.
+# Runs on every push (branch pipelines) and in merge requests.
+
+stages:
+  - lint
+
+pac-files:
+  stage: lint
+  image: node:24-slim
+  interruptible: true
+  script:
+    - npm ci
+    - npm run lint:pac
+
+hosts-files:
+  stage: lint
+  image: python:3.13-slim
+  interruptible: true
+  script:
+    - python3 scripts/lint_hosts.py

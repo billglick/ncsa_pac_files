@@ -1,0 +1,14 @@
+{
+  "name": "ncsa-pac-files",
+  "private": true,
+  "description": "PAC and hosts files for NCSA environments, plus lint tooling",
+  "scripts": {
+    "lint": "npm run lint:pac && npm run lint:hosts",
+    "lint:pac": "eslint .",
+    "lint:hosts": "python3 scripts/lint_hosts.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0"
+  }
+}

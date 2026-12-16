@@ -36,16 +36,16 @@ function FindProxyForURL(url, host) {
             "start": "141.142.5.130",
             "netmask": "255.255.255.255"
         },
-        {   
+        {
             "name": "git.ncsa.illinois.edu",
             "start": "141.142.193.69",
             "netmask": "255.255.255.255"
-        },  
-        {   
+        },
+        {
             "name": "git-test.ncsa.illinois.edu",
             "start": "141.142.193.165",
             "netmask": "255.255.255.255"
-        },  
+        },
         {
             "name": "NVP Test MGMT Network",
             "start": "172.28.7.16",
@@ -111,12 +111,12 @@ function FindProxyForURL(url, host) {
             "start": "10.142.208.1",
             "netmask": "255.255.255.0"
         },
-        {       
+        {
             "name": "Admin Delta VM Network 550",
             "start": "172.28.16.65",
             "netmask": "255.255.255.254"
         },
-        {       
+        {
             "name": "ASD Provisioning Network 916",
             "start": "172.28.18.0",
             "netmask": "255.255.255.0"
@@ -146,12 +146,12 @@ function FindProxyForURL(url, host) {
             "start": "141.142.151.10",
             "netmask": "255.255.255.255"
         },
-        {       
+        {
             "name": "magnus rstudio server",
             "start": "141.142.161.134",
             "netmask": "255.255.255.255"
         },
-        {       
+        {
             "name": "magnus rstudio connect",
             "start": "141.142.161.135",
             "netmask": "255.255.255.255"
@@ -341,22 +341,22 @@ function FindProxyForURL(url, host) {
             "start": "141.142.193.144",
             "netmask": "255.255.255.240"
         },
-        {   
+        {
             "name": "ncsa ici-ansible",
             "start": "141.142.152.20",
             "netmask": "255.255.255.255"
-        },  
+        },
         {
             "name": "ncsa its-monitor",
             "start": "141.142.192.42",
             "netmask": "255.255.255.255"
         },
-        { 
+        {
             "name": "ncsa wiki",
             "start": "141.142.192.52",
             "netmask": "255.255.255.255"
         },
-        { 
+        {
             "name": "ncsa jira",
             "start": "141.142.192.24",
             "netmask": "255.255.255.255"
@@ -527,9 +527,9 @@ function FindProxyForURL(url, host) {
     var neteng_bastion_proxy = "SOCKS 127.0.0.1:8085";
     var neteng_bastion_subnets = [
         {
-                "name": "safteynet",
-                "start": "172.27.0.1",
-                "netmask": "255.255.248.0"
+            "name": "safteynet",
+            "start": "172.27.0.1",
+            "netmask": "255.255.248.0"
         },
         {
             "name": "neteng ansible",
@@ -537,7 +537,7 @@ function FindProxyForURL(url, host) {
             "netmask": "255.255.255.255"
         },
     ];
-        for (var i = 0; i < neteng_bastion_subnets.length; i++)
+    for (var i = 0; i < neteng_bastion_subnets.length; i++)
     {
         if ( isInNet(host, neteng_bastion_subnets[i].start, neteng_bastion_subnets[i].netmask) )
             return neteng_bastion_proxy;
@@ -545,15 +545,15 @@ function FindProxyForURL(url, host) {
 
     // ICCP Bastion Hosts
     var iccp_bastion_proxy = "SOCKS 127.0.0.1:8086";
-            
+
     var iccp_bastion_subnets = [
-    ];      
-        for (var i = 0; i < iccp_bastion_subnets.length; i++)
-    {       
+    ];
+    for (var i = 0; i < iccp_bastion_subnets.length; i++)
+    {
         if ( isInNet(host, iccp_bastion_subnets[i].start, iccp_bastion_subnets[i].netmask) )
             return iccp_bastion_proxy;
-    }       
-            
+    }
+
     // Acer
     var acer_bastion_proxy = "SOCKS 127.0.0.1:8087";
 
@@ -563,7 +563,7 @@ function FindProxyForURL(url, host) {
             "start": "192.168.152.2",
             "netmask": "255.255.255.254"
         },
-        {       
+        {
             "name": "EqualLogic dharma-npcf group - pearl",
             "start": "192.168.152.4",
             "netmask": "255.255.255.254"
@@ -612,7 +612,7 @@ function FindProxyForURL(url, host) {
             "start": "10.156.1.0",
             "netmask": "255.255.255.0"
         },
-        {   
+        {
             "name": "MFORGE RED TUNNEL SUBNET",
             "start": "10.156.0.0",
             "netmask": "255.255.255.248"
